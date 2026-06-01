@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, SafeAreaView, ScrollView, Platform, KeyboardAvoidingView } from 'react-native';
 import styles from './CadastroScreenStyles';
+import { useAuth } from '../contexts/AuthContext';
 
 export default function CadastroScreen({ navigation }) {
     const [nome, setNome] = useState('');
@@ -8,8 +9,9 @@ export default function CadastroScreen({ navigation }) {
     const [senha, setSenha] = useState('');
     const [confirmarSenha, setConfirmarSenha] = useState('');
     const [error, setError] = useState('');
+    const { register } = useAuth();
 
-    const handleCadastro = () => {
+    const handleCadastro = async () => {
         if (!nome || !email || !senha || !confirmarSenha) {
             setError('Todos os campos são obrigatórios.');
             return;
@@ -21,7 +23,10 @@ export default function CadastroScreen({ navigation }) {
         }
 
         setError('');
-        navigation.navigate('BoasVindas', { nome });
+        const success = await register(nome, email, senha);
+        if (success) {
+            navigation.navigate('BoasVindas');
+        }
     };
 
     return (

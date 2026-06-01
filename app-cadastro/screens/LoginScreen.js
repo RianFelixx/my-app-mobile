@@ -1,19 +1,25 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, SafeAreaView, KeyboardAvoidingView, Platform } from 'react-native';
 import styles from './LoginScreenStyles';
+import { useAuth } from '../contexts/AuthContext';
 
 export default function LoginScreen({ navigation }) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+    const { login } = useAuth();
 
-    const handleLogin = () => {
+    const handleLogin = async () => {
         if (!email || !password) {
             setError('Por favor, preencha todos os campos.');
             return;
         }
         setError('');
-        // logica de login futuro;;;
+
+        const success = await login(email, password);
+        if (success) {
+            navigation.navigate('BoasVindas');
+        }
     };
 
     return (

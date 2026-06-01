@@ -1,11 +1,21 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, SafeAreaView } from 'react-native';
 import styles from './BoasVindasScreenStyles';
+import { useAuth } from '../contexts/AuthContext';
 
-export default function BoasVindasScreen({ route, navigation }) {
-    const { nome } = route.params || { nome: 'Usuário' };
+export default function BoasVindasScreen({ navigation }) {
+    const { user, logout } = useAuth();
+    const nome = user ? user.nome : 'Usuário';
 
-    const resetToLogin = () => {
+    const resetToLogin = async () => {
+        await logout();
+        navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }],
+        });
+    };
+
+    const irParaInicio = () => {
         navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
@@ -22,7 +32,7 @@ export default function BoasVindasScreen({ route, navigation }) {
                 <Text style={styles.welcomeText}>Olá, {nome}!</Text>
                 <Text style={styles.successText}>Cadastro realizado com sucesso.</Text>
 
-                <TouchableOpacity style={styles.buttonPrimary} onPress={resetToLogin}>
+                <TouchableOpacity style={styles.buttonPrimary} onPress={irParaInicio}>
                     <Text style={styles.buttonPrimaryText}>Ir para o início</Text>
                 </TouchableOpacity>
 
